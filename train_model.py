@@ -52,10 +52,32 @@ synthetic_spam = [
     "confirm your bank account details to receive your transfer today",
     "urgent action required your account will be closed click here",
     "verify your paypal account immediately or it will be suspended",
+    "dear customer unusual activity detected on your bank account verify immediately click link",
+    "we noticed unusual activity on your account verify identity immediately or face suspension",
+    "your bank account will be suspended verify your information now click link below",
+    "confirm your account information within hours or your account will be permanently closed",
+    "failure to verify your account will result in permanent suspension click here now",
+    "unusual login detected on your account please verify immediately to prevent suspension",
+    "dear customer your account has been compromised click link to verify and secure account",
+    "security alert unusual activity on your bank account verify now to avoid suspension",
+    "your account access will be restricted click here to confirm your details immediately",
+    "we have detected suspicious activity verify your bank account now to prevent closure",
+    "click link to verify account information within hours or account permanently suspended",
+    "dear user confirm your identity immediately unusual activity detected on your account",
+    "your online banking access suspended verify account details now to restore access",
+    "action required unusual activity detected please verify your account within hours",
+    "account suspension notice verify your details immediately at link below urgent",
+    "your account has been flagged for unusual activity click here to verify now",
+    "important security notice click the link to verify your account and prevent suspension",
     "click here to claim free iphone winner selected limited time offer",
     "cheap pills no prescription needed order now discreet shipping",
     "enlarge body part guaranteed results buy now limited offer",
     "nigerian prince needs help transferring funds will reward you",
+    "dear friend i am nigerian prince seeking assistance to transfer million usd receive commission send bank details and transfer fee",
+    "strictly confidential need trusted partner transfer million dollars send bank details fee required urgent reply",
+    "dear trusted friend help move inheritance funds abroad receive commission send account details and processing fee now",
+    "my late father left million in bank need foreign partner claim funds send details for commission",
+    "i am diplomat seeking your assistance transfer funds you receive percentage send bank account details immediately",
     "inheritance funds available send your details to claim money",
     "investment opportunity guaranteed returns send money now",
     "make money fast work from home earn thousands weekly",
@@ -78,6 +100,20 @@ synthetic_spam = [
     "pre approved loan offer no credit check instant approval apply",
     "winner winner you have been chosen for exclusive cash reward today",
     "final notice pay outstanding balance immediately avoid penalties",
+    "claim your reward please reply with full name address phone number",
+    "gift card processing fee required to activate your reward today",
+    "please provide your details to receive your gift card reward now",
+    "reply with full name address and processing fee to claim gift card",
+    "your reward is waiting claim it by sending your personal details",
+    "to activate your reward send five dollars processing fee now",
+    "gift card will be delivered once we receive your personal details",
+    "selected for exclusive gift card reward reply with details today",
+    "information required full name address phone to claim reward",
+    "reply to this email with your details to receive free gift card",
+    "small processing fee required to release your reward gift card",
+    "congratulations claim your gift card send name and address now",
+    "exclusive reward program selected reply with bank details today",
+    "activate reward by providing full name address and phone number",
 ]
 
 synthetic_ham = [
@@ -109,7 +145,7 @@ synth_df = pd.DataFrame({
 })
 
 # Repeat synthetic data to give it enough weight
-synth_df = pd.concat([synth_df] * 60, ignore_index=True)
+synth_df = pd.concat([synth_df] * 120, ignore_index=True)
 print(f"Synthetic samples added: {len(synth_df)} ({synth_df['target'].sum()} spam, {(synth_df['target']==0).sum()} ham)")
 
 # Balance original dataset
@@ -141,7 +177,7 @@ svm_calibrated = CalibratedClassifierCV(
 )
 
 model_map = {
-    "Naive Bayes":            MultinomialNB(alpha=0.3),
+    "Naive Bayes":            MultinomialNB(alpha=0.01),
     "Logistic Regression":    LogisticRegression(max_iter=1000, solver='liblinear', C=0.5),
     "Support Vector Machine": svm_calibrated,
 }
@@ -163,6 +199,8 @@ test_cases = [
     ("free money wire transfer send bank account details now",        "SPAM"),
     ("click here to claim your free prize winner selected",           "SPAM"),
     ("your account suspended verify identity click link now",         "SPAM"),
+    ("dear customer unusual activity on bank account verify immediately click link prevent suspension", "SPAM"),
+    ("claim your reward reply with full name address phone number small processing fee to activate gift card will be delivered immediately", "SPAM"),
     ("hi sarah please find attached agenda for tomorrows meeting",    "HAM"),
     ("can we schedule call to discuss quarterly report budget",       "HAM"),
     ("hey are you free this weekend thinking of catching a movie",    "HAM"),

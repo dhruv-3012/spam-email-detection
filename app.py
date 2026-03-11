@@ -2,7 +2,7 @@ import streamlit as st
 import joblib
 import string
 import re
-import time
+
 
 # 1. Page Configuration
 st.set_page_config(
@@ -549,7 +549,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # 3. Load Models
-@st.cache_resource
 def load_models():
     try:
         return joblib.load("spam_models.pkl")
@@ -641,6 +640,11 @@ with st.sidebar:
     </p>
     """, unsafe_allow_html=True)
 
+    st.markdown('<div class="sidebar-divider"></div>', unsafe_allow_html=True)
+    if st.button("🔄  RELOAD MODELS"):
+        st.cache_resource.clear()
+        st.rerun()
+
 # Main Layout
 col1, col2 = st.columns([2, 1], gap="large")
 
@@ -660,19 +664,9 @@ with col1:
         if not email_body.strip():
             st.warning("INPUT EMPTY — Please paste email content before analyzing.")
         else:
-            progress_bar = st.progress(0)
+            progress_bar = st.progress(100)
             status = st.empty()
-            phases = ["TOKENIZING...", "VECTORIZING...", "CLASSIFYING...", "DONE"]
-            for i in range(100):
-                time.sleep(0.007)
-                progress_bar.progress(i + 1)
-                if i == 20:
-                    status.markdown(f'<div style="font-family:\'IBM Plex Mono\',monospace; font-size:0.7rem; color:#666; letter-spacing:0.12em;">{phases[0]}</div>', unsafe_allow_html=True)
-                elif i == 50:
-                    status.markdown(f'<div style="font-family:\'IBM Plex Mono\',monospace; font-size:0.7rem; color:#666; letter-spacing:0.12em;">{phases[1]}</div>', unsafe_allow_html=True)
-                elif i == 80:
-                    status.markdown(f'<div style="font-family:\'IBM Plex Mono\',monospace; font-size:0.7rem; color:#666; letter-spacing:0.12em;">{phases[2]}</div>', unsafe_allow_html=True)
-            status.markdown(f'<div style="font-family:\'IBM Plex Mono\',monospace; font-size:0.7rem; color:#00e5a0; letter-spacing:0.12em;">{phases[3]}</div>', unsafe_allow_html=True)
+            status.markdown('<div style="font-family:\'IBM Plex Mono\',monospace; font-size:0.7rem; color:#00e5a0; letter-spacing:0.12em;">DONE</div>', unsafe_allow_html=True)
 
             cleaned = clean_text(email_body)
             model_key = MODEL_KEY_MAP.get(model_choice) or model_choice
